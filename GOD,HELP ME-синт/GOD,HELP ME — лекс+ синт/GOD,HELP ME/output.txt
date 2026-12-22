@@ -1,0 +1,147 @@
+===== ХЕШ-ТАБЛИЦА =====
+Тип         | Лексема        | Индекс
+
+REL_OP      | .EQ.           | 20
+KEYWORD     | THEN           | 29
+CONST       | 10             | 31
+LPAREN      | (              | 40
+RPAREN      | )              | 41
+PLUS        | +              | 43
+COMMA       | ,              | 44
+MINUS       | -              | 45
+CONST       | 0              | 48
+CONST       | 1              | 49
+CONST       | 2              | 50
+CONST       | 3              | 51
+CONST       | 5              | 53
+CONST       | 7              | 55
+ASSIGN      | =              | 61
+ID          | a              | 97
+ID          | b              | 98
+ID          | c              | 99
+KEYWORD     | PROGRAM        | 100
+ID          | f              | 102
+ID          | g              | 103
+ID          | x              | 120
+ID          | test           | 146
+KEYWORD     | END            | 187
+KEYWORD     | IF             | 285
+KEYWORD     | INTEGER        | 286
+KEYWORD     | ELSE           | 313
+CONST       | 2098           | 477
+REL_OP      | .GT.           | 499
+
+===== ДЕРЕВО РАЗБОРА =====
+Program
+  Begin
+    Id (test)
+  Descriptions
+    Descr
+      Type (INTEGER)
+      VarList
+        Id (a)
+        Id (b)
+        Id (c)
+    Descr
+      Type (INTEGER)
+      VarList
+        Id (x)
+  Operators
+    Op
+      Id (a)
+      Expr
+        SimpleExpr
+          Const (10)
+    Op
+      Id (b)
+      Expr
+        SimpleExpr
+          Id (a)
+        ExprOp (+)
+          SimpleExpr
+            Const (5)
+        ExprOp (-)
+          SimpleExpr
+            Const (2)
+    Op
+      Id (c)
+      Expr
+        SimpleExpr
+          Expr
+            SimpleExpr
+              Id (a)
+            ExprOp (+)
+              SimpleExpr
+                Id (b)
+        ExprOp (-)
+          SimpleExpr
+            Const (3)
+    Op
+      If
+        Condition
+          Expr
+            SimpleExpr
+              Id (a)
+          RelationOperators (.GT.)
+          Expr
+            SimpleExpr
+              Id (b)
+        ThenBlock
+          Op
+            Id (x)
+            Expr
+              SimpleExpr
+                Const (1)
+        ElseBlock
+          Op
+            Id (x)
+            Expr
+              SimpleExpr
+                Const (2098)
+          Op
+            Id (x)
+            Expr
+              SimpleExpr
+                Const (0)
+          Op
+            Id (f)
+            Expr
+              SimpleExpr
+                Const (7)
+          Op
+            If
+              Condition
+                Expr
+                  SimpleExpr
+                    Id (c)
+                RelationOperators (.EQ.)
+                Expr
+                  SimpleExpr
+                    Id (x)
+              ThenBlock
+                Op
+                  Id (g)
+                  Expr
+                    SimpleExpr
+                      Id (c)
+                    ExprOp (-)
+                      SimpleExpr
+                        Const (1)
+                Op
+                  If
+                    Condition
+                      Expr
+                        SimpleExpr
+                      RelationOperators
+                      Expr
+                        SimpleExpr
+                    ThenBlock
+                      Op
+                        Id (test)
+  End
+
+===== ОШИБКИ =====
+[Синтаксическая | Строка 18, Позиция 1] Ожидалось выражение
+[Синтаксическая | Строка 18, Позиция 1] Ожидался оператор сравнения (.EQ., .GT. и т.д.)
+[Синтаксическая | Строка 18, Позиция 1] Ожидалось выражение
+[Синтаксическая | Строка 18, Позиция 9] Ожидалось '=', но найдено: ''

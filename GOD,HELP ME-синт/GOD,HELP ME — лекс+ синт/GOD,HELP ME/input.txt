@@ -1,0 +1,16 @@
+PROGRAM test
+INTEGER a, b, c
+INTEGER x
+a = 10
+b = a + 5 - 2
+c = (a + b) - 3
+IF a .GT. b THEN
+x = 1
+ELSE
+x = 2098
+x = 0
+f = 7
+IF c .EQ. x THEN
+g = c - 1
+
+END test

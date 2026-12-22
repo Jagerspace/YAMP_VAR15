@@ -1,0 +1,160 @@
+===== ХЕШ-ТАБЛИЦА =====
+Тип         | Лексема        | Индекс
+
+REL_OP      | .EQ.           | 20
+KEYWORD     | THEN           | 29
+CONST       | 10             | 31
+LPAREN      | (              | 40
+RPAREN      | )              | 41
+PLUS        | +              | 43
+COMMA       | ,              | 44
+MINUS       | -              | 45
+CONST       | 1              | 49
+CONST       | 2              | 50
+CONST       | 3              | 51
+CONST       | 5              | 53
+ASSIGN      | =              | 61
+ID          | a              | 97
+ID          | b              | 98
+ID          | c              | 99
+KEYWORD     | PROGRAM        | 100
+ID          | d              | 101
+ID          | x              | 120
+ID          | test           | 146
+KEYWORD     | END            | 187
+KEYWORD     | IF             | 285
+KEYWORD     | INTEGER        | 286
+KEYWORD     | ELSE           | 313
+REL_OP      | .GT.           | 499
+
+===== ДЕРЕВО РАЗБОРА =====
+Program
+  Begin
+    Id (test)
+  Descriptions
+    Descr
+      Type (INTEGER)
+      VarList
+        Id (a)
+        Id (b)
+        Id (c)
+        Id (d)
+    Descr
+      Type (INTEGER)
+      VarList
+        Id (x)
+  Operators
+    Op
+      Id (a)
+      Expr
+        SimpleExpr
+          Const (5)
+    Op
+      Id (b)
+      Expr
+        SimpleExpr
+          Id (a)
+        ExprOp (+)
+          SimpleExpr
+            Const (5)
+        ExprOp (-)
+          SimpleExpr
+            Const (2)
+    Op
+      Id (c)
+      Expr
+        SimpleExpr
+          Expr
+            SimpleExpr
+              Id (a)
+            ExprOp (+)
+              SimpleExpr
+                Id (b)
+        ExprOp (-)
+          SimpleExpr
+            Const (3)
+    Op
+      If
+        Condition
+          Expr
+            SimpleExpr
+              Id (a)
+          RelationOperators (.GT.)
+          Expr
+            SimpleExpr
+              Id (b)
+        ThenBlock
+          Op
+            Id (c)
+            Expr
+              SimpleExpr
+                Const (1)
+          Op
+            Id (d)
+            Expr
+              SimpleExpr
+                Id (c)
+              ExprOp (-)
+                SimpleExpr
+                  Const (1)
+        ElseBlock
+          Op
+            Id (c)
+            Expr
+              SimpleExpr
+                Const (2)
+          Op
+            If
+              Condition
+                Expr
+                  SimpleExpr
+                    Id (c)
+                RelationOperators (.EQ.)
+                Expr
+                  SimpleExpr
+                    Id (x)
+              ThenBlock
+                Op
+                  Id (c)
+                  Expr
+                    SimpleExpr
+                      Id (b)
+                    ExprOp (+)
+                      SimpleExpr
+                        Const (10)
+                    ExprOp (-)
+                      SimpleExpr
+                        Id (a)
+  End
+    Id (test)
+
+===== ПОСТФИКСНАЯ ЗАПИСЬ (ОПН) =====
+test PROGRAM
+a b c d INTEGER DECL
+x INTEGER DECL
+a 5 =
+b a 5 + 2 - =
+c a b + 3 - =
+a b .GT. m1 JL
+  c 1 =
+  d c 1 - =
+m2 JMP
+m1 DECL
+  c 2 =
+  c x .EQ. m3 JL
+    c b 10 + a - =
+  m3 DECL
+m2 DECL
+test END
+a 5 = b a 5 + 2 - = c a b + 3 - = IF a b .GT. m4 JL c 1 = d c 1 - = m5 JMP m4 DECL c 2 = IF c x .EQ. m6 JL c b 10 + a - = m7 JMP m6 DECL m7 DECL m5 DECL 
+===== ТАБЛИЦА СИМВОЛОВ =====
+Имя         | Тип         
+
+a           | INTEGER     
+b           | INTEGER     
+c           | INTEGER     
+d           | INTEGER     
+x           | INTEGER     
+
+===== ОШИБКИ =====
+Ошибок нет.

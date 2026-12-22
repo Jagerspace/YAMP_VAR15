@@ -1,0 +1,14 @@
+PROGRAM test
+INTEGER a, b, c, d
+INTEGER x
+a = 5
+b = a + 5 - 2
+c = (a + b) - 3
+IF a .GT. b THEN
+c = 1
+d = c - 1
+ELSE
+c = 2
+IF c .EQ. x THEN
+c = b + 10 - a
+END test

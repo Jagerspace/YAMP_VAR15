@@ -1,0 +1,129 @@
+===== ТОКЕНЫ =====
+Тип |	 Лексема |	 Строка |	 Позиция |	 Хеш-индекс
+-----------------------------------------------
+KEYWORD	 | PROGRAM	 | 1	 | 1	 | 100
+ID	 | test	 | 1	 | 9	 | 146
+CONST	 | 1	 | 1	 | 13	 | 49
+KEYWORD	 | INTEGER	 | 2	 | 1	 | 286
+ID	 | a	 | 2	 | 9	 | 97
+COMMA	 | ,	 | 2	 | 10	 | 44
+ID	 | b	 | 2	 | 12	 | 98
+COMMA	 | ,	 | 2	 | 13	 | 44
+ID	 | c	 | 2	 | 15	 | 99
+KEYWORD	 | INTEGER	 | 3	 | 1	 | 286
+ID	 | x	 | 3	 | 9	 | 120
+KEYWORD	 | BEGIN	 | 4	 | 1	 | 137
+ID	 | a	 | 5	 | 1	 | 97
+ASSIGN	 | =	 | 5	 | 3	 | 61
+CONST	 | 10	 | 5	 | 5	 | 31
+ID	 | b	 | 6	 | 1	 | 98
+ASSIGN	 | =	 | 6	 | 3	 | 61
+ID	 | a	 | 6	 | 5	 | 97
+PLUS	 | +	 | 6	 | 7	 | 43
+CONST	 | 5	 | 6	 | 9	 | 53
+MINUS	 | -	 | 6	 | 11	 | 45
+CONST	 | 2	 | 6	 | 13	 | 50
+ID	 | c	 | 7	 | 1	 | 99
+ASSIGN	 | =	 | 7	 | 3	 | 61
+LPAREN	 | (	 | 7	 | 5	 | 40
+ID	 | a	 | 7	 | 6	 | 97
+PLUS	 | +	 | 7	 | 8	 | 43
+ID	 | b	 | 7	 | 10	 | 98
+RPAREN	 | )	 | 7	 | 11	 | 41
+MINUS	 | -	 | 7	 | 13	 | 45
+CONST	 | 3	 | 7	 | 15	 | 51
+KEYWORD	 | IF	 | 8	 | 1	 | 285
+ID	 | a	 | 8	 | 4	 | 97
+REL_OP	 | .GT.	 | 8	 | 6	 | 499
+ID	 | b	 | 8	 | 11	 | 98
+KEYWORD	 | THEN	 | 8	 | 13	 | 29
+ID	 | x	 | 9	 | 1	 | 120
+ASSIGN	 | =	 | 9	 | 3	 | 61
+CONST	 | 1	 | 9	 | 5	 | 49
+KEYWORD	 | ELSE	 | 10	 | 1	 | 313
+ID	 | x	 | 11	 | 1	 | 120
+ASSIGN	 | =	 | 11	 | 3	 | 61
+CONST	 | 2098	 | 11	 | 5	 | 477
+ID	 | d	 | 12	 | 1	 | 101
+ASSIGN	 | =	 | 12	 | 3	 | 61
+ERROR	 | 12	 | 12	 | 5	 | -1
+ID	 | e	 | 13	 | 1	 | 102
+ASSIGN	 | =	 | 13	 | 3	 | 61
+ERROR	 | $	 | 13	 | 5	 | -1
+PLUS	 | +	 | 13	 | 7	 | 43
+CONST	 | 5	 | 13	 | 9	 | 53
+KEYWORD	 | IF	 | 14	 | 1	 | 285
+ID	 | a	 | 14	 | 4	 | 97
+ERROR	 | .	 | 14	 | 6	 | -1
+ID	 | XX	 | 14	 | 7	 | 256
+ERROR	 | .	 | 14	 | 9	 | -1
+ID	 | b	 | 14	 | 11	 | 98
+KEYWORD	 | THEN	 | 14	 | 13	 | 29
+ID	 | x	 | 15	 | 1	 | 120
+ASSIGN	 | =	 | 15	 | 3	 | 61
+CONST	 | 0	 | 15	 | 5	 | 48
+ID	 | f	 | 16	 | 1	 | 103
+ASSIGN	 | =	 | 16	 | 3	 | 61
+CONST	 | 7	 | 16	 | 5	 | 55
+KEYWORD	 | IF	 | 17	 | 1	 | 285
+ID	 | c	 | 17	 | 4	 | 99
+REL_OP	 | .EQ.	 | 17	 | 6	 | 20
+ID	 | x	 | 17	 | 11	 | 120
+KEYWORD	 | THEN	 | 17	 | 13	 | 29
+ID	 | g	 | 18	 | 1	 | 104
+ASSIGN	 | =	 | 18	 | 3	 | 61
+ID	 | c	 | 18	 | 5	 | 99
+MINUS	 | -	 | 18	 | 7	 | 45
+CONST	 | 1	 | 18	 | 9	 | 49
+ID	 | y	 | 19	 | 1	 | 121
+ASSIGN	 | =	 | 19	 | 3	 | 61
+CONST	 | 085	 | 19	 | 5	 | 301
+KEYWORD	 | END	 | 20	 | 1	 | 187
+ID	 | test	 | 20	 | 5	 | 146
+CONST	 | 1	 | 20	 | 9	 | 49
+EOF	 | 	 | 20	 | 10	 | -1
+
+===== ХЕШ-ТАБЛИЦА =====
+Тип | Лексема | Индекс
+----------------------
+REL_OP | 	.EQ. | 	20
+KEYWORD | 	THEN | 	29
+CONST | 	10 | 	31
+LPAREN | 	( | 	40
+RPAREN | 	) | 	41
+PLUS | 	+ | 	43
+COMMA | 	, | 	44
+MINUS | 	- | 	45
+CONST | 	0 | 	48
+CONST | 	1 | 	49
+CONST | 	2 | 	50
+CONST | 	3 | 	51
+CONST | 	5 | 	53
+CONST | 	7 | 	55
+ASSIGN | 	= | 	61
+ID | 	a | 	97
+ID | 	b | 	98
+ID | 	c | 	99
+KEYWORD | 	PROGRAM | 	100
+ID | 	d | 	101
+ID | 	e | 	102
+ID | 	f | 	103
+ID | 	g | 	104
+ID | 	x | 	120
+ID | 	y | 	121
+KEYWORD | 	BEGIN | 	137
+ID | 	test | 	146
+KEYWORD | 	END | 	187
+ID | 	XX | 	256
+KEYWORD | 	IF | 	285
+KEYWORD | 	INTEGER | 	286
+CONST | 	085 | 	301
+KEYWORD | 	ELSE | 	313
+CONST | 	2098 | 	477
+REL_OP | 	.GT. | 	499
+
+===== ОШИБКИ =====
+[Строка 12, Позиция 5] Некорректная лексема: цифры и буквы слитно
+[Строка 13, Позиция 5] Недопустимый символ: '$'
+[Строка 14, Позиция 6] Недопустимая лексема: '.'
+[Строка 14, Позиция 9] Недопустимая лексема: '.'
